@@ -127,18 +127,22 @@ const T=['Max HP','Max MP','EXP▲','Boss ATK','Crit Rate','Crit DMG'];
 const by=(k,l)=>l.map(t=>k+' scales with '+t);
 const POOL=[[...by('PHY ATK',T),...by('PHY DEF',T.slice(0,4)),...by('MAG ATK',T),'DEF Ignore Rate'],
 [...by('PHY ATK',T),...by('MAG ATK',T),...by('Crit DMG',['EXP▲','Boss ATK','Crit Rate']),'Final DMG Increase']];
+const HP=[1,.95,.89,.84],MP=[3.5,3.31,3.13,2.94],XP=[110,104,98,92],BA=[113,107,101,95],CD=[27.5,26.03,24.56,23.09];
+const PHY=[HP,MP,XP,BA,[166.4,157.6,148.8,140],CD],MAG=[HP,MP,XP,BA,[166.6,157.7,148.8,139.9],CD];
+const VAL=[[...PHY,[.45,.43,.4,.38],[2,1.89,1.79,1.68],[65,62,59,56],[68,64.4,60.8,57.2],...MAG,[2.8,3.2,3.6,4]],
+[...PHY,...MAG,[12,11.4,10.8,10.2],[6,5.68,5.36,5.04],[11,10.4,9.8,9.2],[4.5,5,5.5,6]]];
 const $=id=>document.getElementById(id);
 let lines={},n=0,at=0;
-try{const d=JSON.parse(localStorage.getItem('arcaneFlame2'));if(d){({lines,n}=d)}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('arcaneFlame3'));if(d){({lines,n}=d)}}catch(e){}
 $('rbpicks').innerHTML=ITEMS.map(([name,,src],i)=>`<button data-i="${i}" aria-label="${name}"><img src="${src}" alt=""></button>`).join('');
 function draw(){const [name,type,src]=ITEMS[at],pool=POOL[type],got=lines[at];
   $('rbgear').src=src;$('rbgear').alt=name;
-  $('rblines').innerHTML=got?got.map(i=>`<div class="${i===pool.length-1?(type?'blink':'best'):''}">${pool[i]}</div>`).join(''):'<div>Use a flame to roll your stats</div>';
+  $('rblines').innerHTML=got?got.map(([i,k])=>`<div class="${i===pool.length-1?(type?'blink':'best'):''}" style="display:flex;justify-content:space-between;gap:12px;text-align:left"><span>${pool[i]}</span><span>${VAL[type][i][k].toFixed(2)}%</span></div>`).join(''):'<div>Use a flame to roll your stats</div>';
   $('rbn').textContent=n.toLocaleString('en-US');
   [...$('rbpicks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===at))}
-function save(){try{localStorage.setItem('arcaneFlame2',JSON.stringify({lines,n}))}catch(e){}draw()}
+function save(){try{localStorage.setItem('arcaneFlame3',JSON.stringify({lines,n}))}catch(e){}draw()}
 $('rbpicks').onclick=e=>{const b=e.target.closest('button');if(b){at=+b.dataset.i;draw()}};
-$('rbuse').onclick=()=>{const len=POOL[ITEMS[at][1]].length,roll=()=>Math.floor(Math.random()*len);lines[at]=[roll(),roll()];n++;save()};
+$('rbuse').onclick=()=>{const len=POOL[ITEMS[at][1]].length,roll=()=>[Math.floor(Math.random()*len),Math.floor(Math.random()*4)];lines[at]=[roll(),roll()];n++;save()};
 $('rbreset').onclick=()=>{lines={};n=0;save()};
 draw();
 })();
