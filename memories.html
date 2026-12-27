@@ -5,4 +5,12 @@
 <div id="list">Loading…</div></main><script src="common.js"></script><script>
 load('memories').then(r=>{r.sort((a,b)=>b.Date.localeCompare(a.Date));
 list.innerHTML=r.map(m=>`<article class="mem"><img loading="lazy" src="images/${encodeURIComponent(m.Picture)}" alt=""><p><b>${esc(m.Date)}</b></p><p>${esc(m.Description)}</p></article>`).join('')||'No memories yet.'}).catch(()=>list.textContent='Could not load memories. Refresh to try again.');
+</script><style>.mem{width:380px}.mem img{display:block;cursor:zoom-in}
+#big{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;overflow:visible}#big::backdrop{background:#000d}
+#big img{display:block;max-width:96vw;max-height:86vh;cursor:zoom-out}#big button{margin-top:10px;padding:10px 24px;border-radius:8px;border:1px solid #C9AD7A;background:#fff;cursor:pointer}</style>
+<dialog id="big" aria-label="Enlarged picture"><img alt=""><button>Close</button></dialog>
+<script>
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.matches('.mem img')){big.querySelector('img').src=t.src;big.showModal()}
+  else if(big.open&&(t===big||t.closest('#big')))big.close()});
 </script></body></html>
