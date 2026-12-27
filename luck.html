@@ -134,12 +134,12 @@ const VAL=[[...PHY,[.45,.43,.4,.38],[2,1.89,1.79,1.68],[65,62,59,56],[68,64.4,60
 const $=id=>document.getElementById(id);
 let lines={},n=0,at=0;
 try{const d=JSON.parse(localStorage.getItem('arcaneFlame3'));if(d){({lines,n}=d)}}catch(e){}
-$('rbpicks').innerHTML=ITEMS.map(([name,,src],i)=>`<button data-i="${i}" aria-label="${name}"><img src="${src}" alt=""></button>`).join('');
+$('rbpicks').innerHTML=['Armor','Weapon'].map((title,type)=>`<div style="width:100%;font:600 16px Cinzel,serif;color:#F6E3A1">${title}</div>`+ITEMS.map(([name,t,src],i)=>t===type?`<button data-i="${i}" aria-label="${name.replace('Outfit','Armor')}"><img src="${src}" alt=""></button>`:'').join('')).join('');
 function draw(){const [name,type,src]=ITEMS[at],pool=POOL[type],got=lines[at];
-  $('rbgear').src=src;$('rbgear').alt=name;
+  $('rbgear').src=src;$('rbgear').alt=name.replace('Outfit','Armor');
   $('rblines').innerHTML=got?got.map(([i,k])=>`<div class="${i===pool.length-1?(type?'blink':'best'):''}" style="display:flex;justify-content:space-between;gap:12px;text-align:left"><span>${pool[i]}</span><span>${VAL[type][i][k].toFixed(2)}%</span></div>`).join(''):'<div>Use a flame to roll your stats</div>';
   $('rbn').textContent=n.toLocaleString('en-US');
-  [...$('rbpicks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===at))}
+  [...$('rbpicks').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i===at))}
 function save(){try{localStorage.setItem('arcaneFlame3',JSON.stringify({lines,n}))}catch(e){}draw()}
 $('rbpicks').onclick=e=>{const b=e.target.closest('button');if(b){at=+b.dataset.i;draw()}};
 $('rbuse').onclick=()=>{const len=POOL[ITEMS[at][1]].length,roll=()=>[Math.floor(Math.random()*len),Math.floor(Math.random()*4)];lines[at]=[roll(),roll()];n++;save()};
