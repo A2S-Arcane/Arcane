@@ -4,8 +4,12 @@
 <main><header><img src="images/arcane_header.jpg" alt="Arcane, established 2023"><nav><a href="index.html">SC Ranking</a><a href="memories.html">Memories</a><a href="luck.html">Luck Test</a></nav></header>
 <div id="years" style="margin:16px 0"></div><div id="list">Loading…</div></main><script src="common.js"></script><script>
 const year=m=>(m.Date.match(/\d{4}/)||['Undated'])[0];
-// Accepts 2027-01-15 or 15/01/2027
-const when=m=>{const p=m.Date.split(/\D+/).filter(Boolean).map(Number);if(p.length<3)return 0;const [y,mo,d]=p[0]>999?p:[p[2],p[1],p[0]];return y*10000+mo*100+d};
+// Accepts 2027-01-15, 15/01/2027, 15 Jan 2027, Jan 2027 or 2027-01
+const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const when=m=>{const t=m.Date.toLowerCase(),name=MONTHS.findIndex(x=>t.includes(x))+1,p=t.match(/\d+/g)?.map(Number)||[];
+  const y=p.find(n=>n>999)||0,rest=p.filter(n=>n<=999);let mo=name,d=rest[0]||0;
+  if(!name){if(p[0]>999){mo=rest[0]||0;d=rest[1]||0}else if(rest.length>1){d=rest[0];mo=rest[1]}else{mo=rest[0]||0;d=0}}
+  return y*10000+mo*100+d};
 load('memories').then(r=>{r.sort((a,b)=>when(b)-when(a));
   const card=m=>`<article class="mem"><img loading="lazy" src="images/${encodeURIComponent(m.Picture)}" alt=""><p><b>${esc(m.Date)}</b></p><p>${esc(m.Description)}</p></article>`;
   const show=y=>{const picked=r.filter(m=>y==='All'||year(m)===y);
