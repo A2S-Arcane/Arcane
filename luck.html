@@ -143,7 +143,7 @@ const S=[['Boss Attack',[5,5.5,6.1,6.7,7.4,8.1,8.9,11.6,13.3,15],pc(2)],
 const $=id=>document.getElementById(id);
 let cur=[0,0,0],n=[0,0,0],off=0;
 try{const d=JSON.parse(localStorage.getItem('arcaneStellar'));if(d){({cur,n,off=0}=d)}}catch(e){}
-$('scrows').innerHTML=S.map(([name],i)=>`<div class="sc"><div>${name}</div><output id="scv${i}"></output><button class="btn" id="scb${i}">Try</button><small id="scn${i}"></small></div>`).join('');
+$('scrows').innerHTML=S.map(([name],i)=>`<div class="sc"><div>${name}</div><output id="scv${i}"></output><button class="btn" id="scb${i}">Try</button> <button class="btn" id="scr${i}">Reset</button><small id="scn${i}"></small></div>`).join('');
 function draw(i){const v=$('scv'+i);v.textContent=S[i][2](S[i][1][cur[i]]);v.className=cur[i]>=7?'rare':'';
   $('scn'+i).textContent='Attempts: '+n[i];$('scused').textContent=((n[0]+n[1]+n[2])*5-off).toLocaleString('en-US')}
 const save=()=>{try{localStorage.setItem('arcaneStellar',JSON.stringify({cur,n,off}))}catch(e){}};
@@ -151,6 +151,7 @@ S.forEach((x,i)=>{draw(i);$('scb'+i).onclick=()=>{
   let r=Math.random()*100,k=P.findIndex(w=>(r-=w)<0);cur[i]=k<0?9:k;n[i]++;
   save();
   draw(i);const v=$('scv'+i);void v.offsetWidth;v.classList.add('pop')}});
+S.forEach((x,i)=>{$('scr'+i).onclick=()=>{off-=n[i]*5;n[i]=0;save();draw(i)}});
 $('screset').onclick=()=>{off=(n[0]+n[1]+n[2])*5;save();draw(0)};
 $('sctable').innerHTML=S.map(([name,vals,f])=>`<table style="width:100%;margin-top:12px;border-collapse:collapse;font-size:14px"><caption style="font-weight:600">${name}</caption><tr><th>Stat</th><th>Probability</th></tr>${vals.map((v,k)=>`<tr style="border-top:1px solid #6d85c9"><td>${f(v)}</td><td>${P[k].toFixed(2)}%</td></tr>`).join('')}</table>`).join('');
 $('scshow').onclick=e=>{const t=$('sctable');t.hidden=!t.hidden;e.target.textContent=t.hidden?'Show table':'Hide table';e.target.setAttribute('aria-expanded',!t.hidden)};
