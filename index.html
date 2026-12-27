@@ -20,7 +20,7 @@ load('members').then(rows=>{
     return `<div class="card ${p<3?'top r'+(p+1):'rest'}" style="--c:${TOP[p]||t[1]};--t:${t[1]}">${p<3?'<div class="spin"></div>':''}<div class="in">
 <div class="pic">${m.pics.length?`<img loading="lazy" src="images/${encodeURIComponent(m.pics[0])}" alt="${esc(m.IGN)}">`:''}${m.pics.length>1?`<button class="prev" aria-label="Previous picture" onclick="turn(this,${p},-1)">‹</button><button class="next" aria-label="Next picture" onclick="turn(this,${p},1)">›</button><span class="n">1 / ${m.pics.length}</span>`:''}</div>
 <div class="ttl">${p+1}. ${t[2]}</div><div class="ign">${esc(m.IGN)}</div><div class="job" style="color:${JOB[m.Category]||'#ccc'}">${esc(m.Job)}</div>
-<div class="score">${(Math.floor(m.v/5e5)*5e5).toLocaleString('en-US')}+</div>
+<div class="score">${m.v.toLocaleString('en-US')}+</div>
 <div class="bosses">${Object.entries(BOSS).map(([n,f])=>`<div class="boss ${m.no.includes(n.toLowerCase())?'off':''}" title="${n}"><img src="images/boss_${f}.jpg" alt="${n}${m.no.includes(n.toLowerCase())?' not cleared':' cleared'}"><b>${n}</b></div>`).join('')}</div>
 <button class="share" onclick="share(${p})">Share my card</button></div></div>`}).join('')+(list.length>3?'<div class="br"></div>':'');
 }).catch(()=>grid.textContent='Could not load the member list. Check the sheet link, then refresh.');
@@ -34,7 +34,7 @@ async function share(p){
   x.textAlign='center';
   const text=(s,y,size,col)=>{x.font=`600 ${size}px Inter,sans-serif`;x.fillStyle=col;x.fillText(s,400,y,720)};
   text(`#${p+1} ${m.tier[2]}`,810,28,m.tier[1]);text(m.IGN,865,46,'#fff');text(m.Job,910,30,JOB[m.Category]||'#ccc');
-  text((Math.floor(m.v/5e5)*5e5).toLocaleString('en-US')+'+',975,54,'#F6E3A1');
+  text(m.v.toLocaleString('en-US')+'+',975,54,'#F6E3A1');
   let k=0;for(const [n,f] of Object.entries(BOSS)){const b=await img(`images/boss_${f}.jpg`);x.filter=m.no.includes(n.toLowerCase())?'grayscale(1) brightness(.5)':'none';if(b)x.drawImage(b,40+k++*122,1010,110,110);x.filter='none'}
   c.toBlob(async blob=>{const file=new File([blob],'arcane-card.png',{type:'image/png'});
     if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}

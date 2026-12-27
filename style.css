@@ -26,6 +26,6 @@ nav a{color:#6B500D;margin:0 12px;font-weight:600}
 @media(max-width:700px){.grid{gap:8px}.rest{width:calc((100% - 16px)/3);padding:3px}.rest .in{padding:5px;gap:4px}.rest .ttl,.rest .boss b{display:none}.rest .ign,.rest .job,.rest .score,.rest .share{font-size:11px}.rest .bosses{gap:3px}.rest .boss{border-width:1px;border-radius:5px}.rest .pic button{width:24px;height:24px;top:calc(50% - 12px);font-size:15px}.top{margin-top:4px}.r1{order:0}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .mem{display:inline-block;vertical-align:top;width:300px;max-width:100%;margin:10px;background:#fff;border:1px solid #C9AD7A;border-radius:12px;overflow:hidden}.mem img{width:100%}.mem p{margin:8px 12px}
-.r1{animation:beat 1.6s ease-out infinite}
-@keyframes beat{0%,40%,100%{box-shadow:0 0 10px 2px #e8b93a66}12%{box-shadow:0 0 40px 14px #f5c542}24%{box-shadow:0 0 18px 5px #e8b93a99}32%{box-shadow:0 0 32px 10px #f5c542cc}}
+.r1{animation:glowup 5s ease-in-out infinite}
+@keyframes glowup{0%,100%{box-shadow:0 0 0 0 #f5c54200}50%{box-shadow:0 0 42px 14px #f5c542}}
 @media(prefers-reduced-motion:reduce){.r1{animation:none;box-shadow:0 0 24px 8px #e8b93a99}}
