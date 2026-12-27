@@ -151,7 +151,7 @@ S.forEach((x,i)=>{draw(i);$('scb'+i).onclick=()=>{
   let r=Math.random()*100,k=P.findIndex(w=>(r-=w)<0);cur[i]=k<0?9:k;n[i]++;
   save();
   draw(i);const v=$('scv'+i);void v.offsetWidth;v.classList.add('pop')}});
-S.forEach((x,i)=>{$('scr'+i).onclick=()=>{off-=n[i]*5;n[i]=0;save();draw(i)}});
+S.forEach((x,i)=>{$('scr'+i).onclick=()=>{off-=n[i]*5;n[i]=0;cur[i]=0;save();draw(i)}});
 $('screset').onclick=()=>{off=(n[0]+n[1]+n[2])*5;save();draw(0)};
 $('sctable').innerHTML=S.map(([name,vals,f])=>`<table style="width:100%;margin-top:12px;border-collapse:collapse;font-size:14px"><caption style="font-weight:600">${name}</caption><tr><th>Stat</th><th>Probability</th></tr>${vals.map((v,k)=>`<tr style="border-top:1px solid #6d85c9"><td>${f(v)}</td><td>${P[k].toFixed(2)}%</td></tr>`).join('')}</table>`).join('');
 $('scshow').onclick=e=>{const t=$('sctable');t.hidden=!t.hidden;e.target.textContent=t.hidden?'Show table':'Hide table';e.target.setAttribute('aria-expanded',!t.hidden)};
