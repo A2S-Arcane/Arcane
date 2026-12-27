@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcane Luck Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H15L0 22ZM100 0H84L100 28ZM0 45L30 100H0ZM100 35L62 100H100Z" fill="#F5F5F7"/><path d="M28 0L0 38M31 0L0 42M82 0L100 30M86 0L100 23M0 62L24 100M100 76L72 100M100 81L78 100" stroke="#C9AD7A" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<main><header><img src="images/arcane_header.jpg" alt="Arcane, established 2023"><nav><a href="index.html">SC Ranking</a><a href="memories.html">Memories</a><a href="luck.html">Luck Test</a></nav></header>
+<style>
+.box{background:#fff;border:1px solid #C9AD7A;border-radius:16px;max-width:420px;margin:20px auto;padding:20px}
+h2{font-family:Cinzel,serif;margin:0 0 16px}
+.btn{font:600 16px Inter,sans-serif;background:linear-gradient(#F6E3A1,#D4AF37);border:1px solid #8C6A18;color:#2E2104;border-radius:10px;padding:12px 22px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.stage{position:relative;width:180px;height:180px;margin:0 auto 14px;perspective:700px}
+#coin{position:absolute;inset:10px;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.face{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:6px double #8C6A18;font:600 24px Cinzel,serif;color:#3B2B05;background:radial-gradient(circle at 35% 30%,#FFF3C4,#D4AF37 60%,#8C6A18)}
+.tail{transform:rotateY(180deg);font-size:17px;color:#222;background:radial-gradient(circle at 35% 30%,#fff,#bbb 60%,#666);border-color:#555}
+.orbit{position:absolute;inset:-6px;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(transparent 0 55%,#FFD54A 80%,#fff 90%,transparent);-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 86%);mask:radial-gradient(closest-side,transparent 84%,#000 86%)}
+.win .orbit{opacity:1;animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.msg{min-height:30px;font:600 22px Cinzel,serif;color:#7A5C12;margin-top:12px}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}}
+.shake{animation:shake .4s;color:#A32020}@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;bottom:-20px;width:9px;height:9px;background:#FFD54A;box-shadow:0 0 12px 3px #FFB300;transform:rotate(45deg);animation:rise 1.4s ease-out forwards}
+.fx u{position:absolute;top:0;bottom:0;left:calc(50% - 70px);width:140px;background:linear-gradient(90deg,transparent,#ffe27acc,#fff,#ffe27acc,transparent);animation:beam 1.3s forwards}
+@keyframes rise{to{transform:translateY(-95vh) rotate(400deg);opacity:0}}@keyframes beam{0%{opacity:0;transform:scaleX(.1)}30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.2)}}
+input{font-size:18px;width:90px;padding:10px;border:1px solid #C9AD7A;border-radius:10px;text-align:center}
+</style>
+<section class="box"><h2>Should I scroll?</h2>
+<div class="stage" id="stage"><button id="coin" aria-label="Flip the coin"><span class="face">Arcane</span><span class="face tail">Better not try now!</span></button><div class="orbit"></div></div>
+<div>Tap the coin to flip</div><div class="msg" id="flip" role="status"></div>
+<button class="btn" id="boost">Boost Luck</button><div class="msg" id="bless" role="status"></div></section>
+<section class="box"><h2>Can I pass?</h2>
+<input id="pct" type="number" min="0" max="100" inputmode="decimal" aria-label="Success chance in percent" placeholder="0-100"> % <button class="btn" id="try">Try now!</button>
+<div class="msg" id="result" role="status"></div><div id="fails"></div></section></main>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<script>
+const show=(el,text,cls='pop')=>{el.className='msg';void el.offsetWidth;el.textContent=text;el.className='msg '+cls};
+function burst(beam){fx.innerHTML=(beam?'<u></u>':'')+Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.5}s"></i>`).join('')}
+let turns=0,fail=0;
+coin.onclick=()=>{coin.disabled=true;stage.classList.remove('win');flip.textContent='';
+  const heads=Math.random()<.5;turns+=5;coin.style.transform=`rotateY(${turns*360+(heads?0:180)}deg)`;
+  setTimeout(()=>{coin.disabled=false;if(heads){stage.classList.add('win');show(flip,'Do it!')}else show(flip,'Better not try now!','shake')},1700)};
+boost.onclick=()=>{boost.disabled=true;bless.textContent='';burst(true);
+  setTimeout(()=>{show(bless,'Arcane blesses you');boost.disabled=false},900)};
+document.getElementById('try').onclick=e=>{const p=Number(pct.value),b=e.target;
+  if(pct.value===''||p<0||p>100){show(result,'Enter a number from 0 to 100','shake');return}
+  b.disabled=true;show(result,'Scrolling…');
+  setTimeout(()=>{b.disabled=false;
+    if(Math.random()*100<p){fail=0;fails.textContent='';show(result,'Good to go!');burst(false)}
+    else{fail++;fails.textContent='Failed: '+fail;show(result,'Try again later~','shake')}},900)};
+</script></body></html>
