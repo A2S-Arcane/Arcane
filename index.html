@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcane Culvert Ranking</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcane SC Ranking</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 <svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H15L0 22ZM100 0H84L100 28ZM0 45L30 100H0ZM100 35L62 100H100Z" fill="#F5F5F7"/><path d="M28 0L0 38M31 0L0 42M82 0L100 30M86 0L100 23M0 62L24 100M100 76L72 100M100 81L78 100" stroke="#C9AD7A" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
-<main><header><img src="images/arcane_header.jpg" alt="Arcane, established 2023"><nav><a href="index.html">Ranking</a><a href="memories.html">Memories</a></nav></header>
-<div class="key" id="key"></div><div id="glow"></div><div class="grid" id="grid">Loading…</div></main>
+<main><header><img src="images/arcane_header.jpg" alt="Arcane, established 2023"><nav><a href="index.html">SC Ranking</a><a href="memories.html">Memories</a><a href="luck.html">Luck Test</a></nav></header>
+<div id="glow"></div><div class="grid" id="grid">Loading…</div></main>
 <script src="common.js"></script><script>
 const BOSS={'Chaos Lucid':'lucid','Chaos Will':'will','Darknell':'darknell','Black Mage':'blackmage','Seren':'seren','Kairon':'kairon'};
 const TIER=[['1.5M','#9A9A9A','Arcane Initiate'],['2M','#3FA45B','Rune Seeker'],['2.5M','#1FB5AD','Spellblade'],['3M','#8E55D9','Mystic Vanguard'],['3.5M','#E0559C','Astral Warden'],['4M','#F08A24','Void Conqueror'],['4.5M','#D4AF37','Arcane Sovereign']];
@@ -14,8 +14,6 @@ let list=[];
 load('members').then(rows=>{
   list=rows.map(r=>({...r,v:Number(r.Score.replace(/[^\d]/g,'')),pics:r.Pictures.split(';').map(s=>s.trim()).filter(Boolean),no:r['Not cleared'].split(';').map(s=>s.trim().toLowerCase()),i:0}))
     .filter(m=>m.v>=1500000).sort((a,b)=>b.v-a.v);
-  const max=Math.max(3,...list.map(m=>tierOf(m.v)));
-  key.innerHTML=TIER.slice(0,max+1).map(t=>`<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('');
   const recent=list.filter(m=>{const d=(Date.now()-Date.parse(m['Reached on']))/864e5;return d>=0&&d<=45});
   glow.innerHTML=recent.length?'<b>Recent glow-ups</b><br>'+recent.map(m=>`${esc(m.IGN)} reached ${TIER[tierOf(m.v)][0]}`).join('<br>'):'';
   grid.innerHTML=list.map((m,p)=>{const t=TIER[tierOf(m.v)];m.tier=t;
