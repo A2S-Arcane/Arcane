@@ -4,15 +4,20 @@
 <main><header><img src="images/arcane_header.jpg" alt="Arcane, established 2023"><nav><a href="index.html">SC Ranking</a><a href="memories.html">Memories</a><a href="luck.html">Luck Test</a></nav></header>
 <div id="years" style="margin:16px 0"></div><div id="list">Loading…</div></main><script src="common.js"></script><script>
 const year=m=>(m.Date.match(/\d{4}/)||['Undated'])[0];
-load('memories').then(r=>{r.sort((a,b)=>b.Date.localeCompare(a.Date));
-  const show=y=>{list.innerHTML=r.filter(m=>y==='All'||year(m)===y).map(m=>`<article class="mem"><img loading="lazy" src="images/${encodeURIComponent(m.Picture)}" alt=""><p><b>${esc(m.Date)}</b></p><p>${esc(m.Description)}</p></article>`).join('')||'No memories yet.';
+// Accepts 2027-01-15 or 15/01/2027
+const when=m=>{const p=m.Date.split(/\D+/).filter(Boolean).map(Number);if(p.length<3)return 0;const [y,mo,d]=p[0]>999?p:[p[2],p[1],p[0]];return y*10000+mo*100+d};
+load('memories').then(r=>{r.sort((a,b)=>when(b)-when(a));
+  const card=m=>`<article class="mem"><img loading="lazy" src="images/${encodeURIComponent(m.Picture)}" alt=""><p><b>${esc(m.Date)}</b></p><p>${esc(m.Description)}</p></article>`;
+  const show=y=>{const picked=r.filter(m=>y==='All'||year(m)===y);
+    list.innerHTML=[...new Set(picked.map(year))].map(g=>`<h2 style="font-family:Cinzel,serif">${esc(g)}</h2><div class="tiles">${picked.filter(m=>year(m)===g).map(card).join('')}</div>`).join('')||'No memories yet.';
     [...years.children].forEach(x=>{const on=x.textContent===y;x.setAttribute('aria-pressed',on);x.style.background=on?'#D4AF37':'#fff'})};
   years.innerHTML=['All',...[...new Set(r.map(year))].sort().reverse()].map(y=>`<button style="margin:4px;padding:8px 18px;border:1px solid #8C6A18;border-radius:20px;color:#2E2104;font-weight:600;cursor:pointer">${esc(y)}</button>`).join('');
   years.onclick=e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)};
   show('All')}).catch(()=>list.textContent='Could not load memories. Refresh to try again.');
 </script><style>.mem{width:380px}.mem img{display:block;cursor:zoom-in}
 #big{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;overflow:visible}#big::backdrop{background:#000d}
-#big img{display:block;max-width:96vw;max-height:86vh;cursor:zoom-out}#big button{margin-top:10px;padding:10px 24px;border-radius:8px;border:1px solid #C9AD7A;background:#fff;cursor:pointer}</style>
+#big img{display:block;max-width:96vw;max-height:86vh;cursor:zoom-out}#big button{margin-top:10px;padding:10px 24px;border-radius:8px;border:1px solid #C9AD7A;background:#fff;cursor:pointer}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}.tiles .mem{width:auto;margin:0}.tiles .mem img{width:100%;aspect-ratio:4/3;object-fit:cover}
+</style>
 <dialog id="big" aria-label="Enlarged picture"><img alt=""><button>Close</button></dialog>
 <script>
 document.addEventListener('click',e=>{const t=e.target;
