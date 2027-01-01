@@ -24,6 +24,15 @@ input{font-size:18px;width:90px;padding:10px;border:1px solid #C9AD7A;border-rad
 .face{width:100%;height:100%;padding:0;border:0;background:none;filter:drop-shadow(0 6px 6px #0006)}.tail{background:none;border:0}
 .stage{width:240px;height:240px}
 </style>
+<section style="background:#08050c;color:#eee;border:1px solid #C9AD7A;border-radius:16px;max-width:960px;margin:20px auto;padding:16px 8px">
+<h2 style="margin:0 0 10px;font-family:Cinzel,serif;color:#f6e3a1">Dodge Practice</h2>
+<iframe id="dodge" src="dodge.html" title="Dodge Practice game" style="display:block;width:100%;height:520px;border:0" scrolling="no"></iframe>
+<p style="margin:8px 0 0;font-size:13px"><a href="dodge.html" style="color:#f6e3a1">Play full screen</a> (best on phones, turned sideways). Keyboard players: click the game first.</p></section>
+<script>
+(()=>{const f=document.getElementById('dodge');
+const fit=()=>{const b=f.contentDocument&&f.contentDocument.body;if(b&&b.offsetHeight)f.style.height=b.offsetHeight+16+'px'};
+f.addEventListener('load',()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});fit()})();
+</script>
 <style>
 #cdbox{background:#0c1226;color:#f4f1e8}#cdbox h2{color:#f6e3a1}
 .cd-stage{perspective:1200px;width:min(280px,100%);aspect-ratio:2/3;margin:0 auto}
