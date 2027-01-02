@@ -1,6 +1,4 @@
 (()=>{
-// white badge with gold border for the menu item
-document.querySelectorAll('a[href="#constellation"]').forEach(a=>{a.style.cssText+=';display:inline-block;margin:4px 8px;padding:7px 16px;background:#fff;border:1px solid #B8902F;border-radius:20px;color:#6B500D;text-decoration:none;font-weight:600'});
 const host=document.createElement('div');document.body.appendChild(host);
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>

@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcane Â×</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H15L0 22ZM100 0H84L100 28ZM0 45L30 100H0ZM100 35L62 100H100Z" fill="#F5F5F7"/><path d="M28 0L0 38M31 0L0 42M82 0L100 30M86 0L100 23M0 62L24 100M100 76L72 100M100 81L78 100" stroke="#C9AD7A" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<main><header><img src="images/arcane_header.jpg" alt="Arcane, established 2023"><nav><a href="index.html">SC Recognition</a><a href="way.html">Ethos</a><a href="memories.html">Memories</a><a class="ax" href="ax.html">Â×</a><a href="#constellation">✦ Constellation</a><a href="luck.html">Luck Test</a></nav></header>
+<style>
+.axh{font:400 52px 'Uncial Antiqua',serif;color:#6b500d;margin:12px 0 0}.sub{font-style:italic;margin:4px 0 20px}
+.axgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:940px;margin:0 auto}
+.axgrid b{display:block;margin:12px 0;overflow-wrap:anywhere}
+.flipper{display:block;width:100%;aspect-ratio:724/1084;padding:0;border:0;background:none;perspective:1200px;cursor:pointer}
+.axin{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.flip .axin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:block;border-radius:5.5%/3.7%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 10px #0006,0 20px 36px #0008}
+.face>img{width:100%;height:100%;object-fit:cover}.rear{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;border:2px solid #c9a24a;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff3b066;pointer-events:none}
+.hole{position:absolute;left:49.9%;top:50.2%;width:35%;aspect-ratio:1;translate:-50% -50%;display:flex;align-items:center;justify-content:center}
+.sig{position:relative;display:block}.sig img{display:block;width:100%;height:100%}
+.shine{position:absolute;inset:0;background:linear-gradient(100deg,#fff0 40%,var(--s) 50%,#fff0 60%) 100% 0/250% 100% no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;animation:axsweep 3.5s linear infinite}
+@media(max-width:700px){.axgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.axgrid b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.axin{transition:none}.shine{display:none}}
+</style>
+<h1 class="axh">Â×</h1><p class="sub">The mark of Arcane.</p><div class="axgrid" id="grid">Loading…</div></main>
+<script src="common.js"></script>
+<script>
+const grid=document.getElementById('grid'),src=f=>'images/'+encodeURIComponent(f);
+// trim empty margins, then size the signature so its corners stay inside the circle
+function fit(box,file){const img=new Image;img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);
+ const d=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>25){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ if(x1<x0)return;const t=document.createElement('canvas');t.width=x1-x0+1;t.height=y1-y0+1;t.getContext('2d').drawImage(c,-x0,-y0);
+ const url=t.toDataURL(),r=t.width/t.height,k=104/Math.hypot(r,1),sh=box.lastElementChild;
+ box.style.width=r*k+'%';box.style.aspectRatio=r;box.firstElementChild.src=url;sh.style.webkitMaskImage=sh.style.maskImage='url('+url+')'};img.src=src(file)}
+load('ax').then(rows=>{rows=rows.filter(m=>m.IGN);
+ grid.innerHTML=rows.map(m=>`<div><button class="flipper" aria-pressed="false" aria-label="Flip ${esc(m.IGN)}’s card"><span class="axin"><span class="face"><img loading="lazy" src="${src(m.Character)}" alt="${esc(m.IGN)}’s character"></span><span class="face rear"><img loading="lazy" src="images/ax_back.jpg" alt="Arcane card back"><span class="hole"><span class="sig" style="--s:${(m.Shine||'').toLowerCase()==='gold'?'#ffc61a':'#fff'}"><img alt="${esc(m.IGN)}’s signature"><span class="shine"></span></span></span></span></span></button><b>${esc(m.IGN)}</b></div>`).join('')||'No cards yet.';
+ grid.querySelectorAll('.sig').forEach((box,i)=>{if(rows[i].Signature)fit(box,rows[i].Signature)})
+}).catch(()=>grid.textContent='Could not load the cards. Refresh to try again.');
+grid.onclick=e=>{const c=e.target.closest('.flipper');if(c)c.setAttribute('aria-pressed',c.classList.toggle('flip'))};
+</script>
+<script src="constellation.js"></script></body></html>
